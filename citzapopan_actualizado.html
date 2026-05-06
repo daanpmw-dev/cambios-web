@@ -1,0 +1,1545 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITZapopan — Centro de Innovación Tecnológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       CSS VARIABLES & RESET
+    ============================================================ */
+    :root {
+      --navy:   #0a1628;
+      --blue:   #1a3a6e;
+      --accent: #0ea5e9;
+      --neon:   #00e5ff;
+      --purple: #7c3aed;
+      --white:  #ffffff;
+      --off:    #f0f4fa;
+      --gray:   #6b7a99;
+      --border: rgba(255,255,255,0.10);
+      --card-bg: rgba(255,255,255,0.04);
+      --radius: 18px;
+      --radius-lg: 28px;
+      --trans: all 0.38s cubic-bezier(.4,0,.2,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, .brand { font-family: 'Syne', sans-serif; }
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+    section { position: relative; }
+
+    /* ============================================================
+       NOISE OVERLAY
+    ============================================================ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+    }
+
+    /* ============================================================
+       NAVBAR
+    ============================================================ */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw;
+      height: 78px;
+      transition: var(--trans);
+    }
+    nav.scrolled {
+      background: rgba(10,22,40,0.94);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Logo con imagen + texto */
+    .nav-logo {
+      display: flex; align-items: center; gap: 14px;
+    }
+    .nav-logo-img {
+      height: 52px; width: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+      filter: drop-shadow(0 0 10px rgba(124,58,237,0.5));
+    }
+    .nav-logo-text {
+      display: flex; flex-direction: column; line-height: 1.1;
+    }
+    .nav-logo-name {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800; font-size: 1.22rem; letter-spacing: 0.04em;
+      color: var(--white);
+      text-transform: uppercase;
+    }
+    .nav-logo-sub {
+      font-size: 0.67rem; font-weight: 400;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.01em;
+      margin-top: 1px;
+    }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 2rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em;
+      color: rgba(255,255,255,0.75);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--neon); }
+    .nav-cta {
+      background: var(--accent);
+      color: var(--white) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      font-size: 0.82rem !important;
+      transition: var(--trans) !important;
+    }
+    .nav-cta:hover { background: var(--neon); color: var(--navy) !important; }
+
+    .hamburger {
+      display: none; flex-direction: column; gap: 5px; cursor: pointer; z-index: 200;
+    }
+    .hamburger span { width: 26px; height: 2px; background: var(--white); transition: var(--trans); }
+
+    .mobile-nav {
+      display: none; position: fixed; inset: 0; z-index: 150;
+      background: rgba(10,22,40,0.97);
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-nav.open { display: flex; }
+    .mobile-nav a { font-family: 'Syne', sans-serif; font-size: 1.8rem; font-weight: 700; color: var(--white); }
+    .mobile-nav a:hover { color: var(--neon); }
+
+    /* ============================================================
+       MAIN HERO SLIDER — TOPE DE PÁGINA (niños en videollamada)
+    ============================================================ */
+    #main-slider {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 600px;
+      overflow: hidden;
+      padding-top: 0;
+    }
+
+    .ms-track {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.9s cubic-bezier(.77,0,.18,1);
+    }
+
+    .ms-slide {
+      min-width: 100%;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .ms-slide-bg {
+      position: absolute; inset: 0;
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.07);
+      transition: transform 8s ease;
+    }
+    .ms-slide.active .ms-slide-bg {
+      transform: scale(1);
+    }
+
+    /* Gradient overlay */
+    .ms-slide::after {
+      content: ''; position: absolute; inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,22,40,0.88) 40%, rgba(10,22,40,0.35) 100%),
+        linear-gradient(to top, rgba(10,22,40,0.6) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .ms-caption {
+      position: absolute;
+      top: 50%; left: 8vw;
+      transform: translateY(-50%);
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .ms-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(0,229,255,0.15);
+      border: 1px solid rgba(0,229,255,0.4);
+      border-radius: 50px; padding: 0.35rem 1.1rem;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em;
+      color: var(--neon); text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s 0.2s ease, transform 0.6s 0.2s ease;
+    }
+    .ms-eyebrow::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--neon); box-shadow: 0 0 8px var(--neon);
+      animation: pulse 2s ease infinite;
+    }
+    .ms-slide.active .ms-eyebrow { opacity: 1; transform: translateY(0); }
+
+    .ms-caption h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(2.6rem, 5vw, 5rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.03em;
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s 0.35s ease, transform 0.7s 0.35s ease;
+    }
+    .ms-slide.active .ms-caption h1 { opacity: 1; transform: translateY(0); }
+
+    .ms-caption h1 em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .ms-caption p {
+      font-size: 1.1rem; line-height: 1.7;
+      color: rgba(255,255,255,0.72);
+      margin-top: 1.2rem; max-width: 500px;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s 0.5s ease, transform 0.7s 0.5s ease;
+    }
+    .ms-slide.active .ms-caption p { opacity: 1; transform: translateY(0); }
+
+    .ms-actions {
+      display: flex; gap: 1rem; margin-top: 2.2rem; flex-wrap: wrap;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s 0.65s ease, transform 0.7s 0.65s ease;
+    }
+    .ms-slide.active .ms-actions { opacity: 1; transform: translateY(0); }
+
+    .ms-btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: var(--white);
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.92rem;
+      box-shadow: 0 4px 28px rgba(14,165,233,0.45);
+      transition: var(--trans);
+    }
+    .ms-btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 36px rgba(14,165,233,0.6); }
+
+    .ms-btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      color: var(--white);
+      padding: 0.9rem 2.2rem; border-radius: 50px;
+      font-weight: 500; font-size: 0.92rem;
+      transition: var(--trans);
+    }
+    .ms-btn-outline:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,229,255,0.07); }
+
+    /* Slider right side visual pill */
+    .ms-visual-pill {
+      position: absolute;
+      right: 8vw; top: 50%; transform: translateY(-50%);
+      z-index: 2;
+      display: flex; flex-direction: column; gap: 1rem;
+      opacity: 0;
+      transition: opacity 0.8s 0.5s ease;
+    }
+    .ms-slide.active .ms-visual-pill { opacity: 1; }
+
+    .ms-stat-pill {
+      background: rgba(10,22,40,0.8);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 1rem 1.4rem;
+      display: flex; align-items: center; gap: 14px;
+      min-width: 220px;
+    }
+    .ms-stat-pill .pill-icon {
+      width: 46px; height: 46px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--neon));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .ms-stat-pill .pill-val {
+      font-family: 'Syne', sans-serif; font-size: 1.5rem; font-weight: 800;
+      color: var(--neon);
+    }
+    .ms-stat-pill .pill-lbl { font-size: 0.75rem; color: rgba(255,255,255,0.5); }
+
+    /* Slider nav dots & arrows */
+    .ms-dots {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 3;
+    }
+    .ms-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: rgba(255,255,255,0.35); cursor: pointer; transition: var(--trans);
+      border: none; padding: 0;
+    }
+    .ms-dot.active { background: var(--neon); width: 30px; border-radius: 5px; }
+
+    .ms-arrows {
+      position: absolute; bottom: 28px; right: 5vw; z-index: 3;
+      display: flex; gap: 10px;
+    }
+    .ms-arrow {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(10,22,40,0.55);
+      backdrop-filter: blur(10px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--white); font-size: 1.1rem;
+      transition: var(--trans); outline: none;
+    }
+    .ms-arrow:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,229,255,0.1); }
+
+    /* Progress bar */
+    .ms-progress {
+      position: absolute; bottom: 0; left: 0; height: 3px;
+      background: linear-gradient(to right, var(--accent), var(--neon));
+      z-index: 3; width: 0%;
+      transition: width 5s linear;
+    }
+    .ms-progress.running { width: 100%; }
+
+    /* Scroll hint */
+    .ms-scroll-hint {
+      position: absolute; bottom: 40px; left: 8vw; z-index: 3;
+      display: flex; align-items: center; gap: 10px;
+      font-size: 0.75rem; color: rgba(255,255,255,0.4); letter-spacing: 0.08em;
+    }
+    .ms-scroll-hint .scroll-line {
+      width: 30px; height: 1px; background: rgba(255,255,255,0.3);
+    }
+
+    /* ============================================================
+       HERO SECTION (below main slider)
+    ============================================================ */
+    #inicio {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 100px 5vw 80px;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background: linear-gradient(135deg, #0a1628 0%, #0d2045 50%, #061024 100%);
+    }
+    .hero-bg::after {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(14,165,233,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 10% 80%, rgba(0,229,255,0.08) 0%, transparent 60%);
+    }
+
+    .hero-grid {
+      position: absolute; inset: 0; z-index: 0; overflow: hidden;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 70% 80% at 70% 50%, black 0%, transparent 80%);
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+      width: 100%; max-width: 1280px; margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(14,165,233,0.15);
+      border: 1px solid rgba(14,165,233,0.35);
+      border-radius: 50px; padding: 0.35rem 1rem;
+      font-size: 0.78rem; font-weight: 500; letter-spacing: 0.08em;
+      color: var(--neon); text-transform: uppercase;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s ease both;
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--neon); box-shadow: 0 0 8px var(--neon);
+      animation: pulse 2s ease infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 5vw, 5rem);
+      font-weight: 800; line-height: 1.05;
+      letter-spacing: -0.03em;
+      animation: fadeUp 0.6s 0.1s ease both;
+    }
+    .hero-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      margin-top: 1.25rem;
+      font-size: 1.1rem; line-height: 1.7;
+      color: rgba(255,255,255,0.65); max-width: 480px;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 600; font-size: 0.9rem; letter-spacing: 0.02em;
+      transition: var(--trans);
+      box-shadow: 0 4px 24px rgba(14,165,233,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(14,165,233,0.5); }
+
+    .btn-outline {
+      display: inline-flex; align-items: center; gap: 8px;
+      border: 1.5px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      padding: 0.85rem 2rem; border-radius: 50px;
+      font-weight: 500; font-size: 0.9rem;
+      transition: var(--trans);
+    }
+    .btn-outline:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,229,255,0.06); }
+
+    .hero-stats {
+      display: flex; gap: 2rem; margin-top: 3rem;
+      animation: fadeUp 0.6s 0.4s ease both;
+    }
+    .stat-item { text-align: left; }
+    .stat-number { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--neon); }
+    .stat-label { font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .hero-visual {
+      position: relative;
+      animation: fadeRight 0.8s 0.2s ease both;
+    }
+    .hero-visual .main-img {
+      width: 100%; border-radius: var(--radius-lg);
+      aspect-ratio: 4/3; object-fit: cover;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.08);
+    }
+    .hero-float-card {
+      position: absolute; bottom: -24px; left: -28px;
+      background: rgba(10,22,40,0.92);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem 1.4rem;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .float-icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--neon));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; flex-shrink: 0;
+    }
+    .float-text strong { display: block; font-size: 1rem; font-weight: 700; }
+    .float-text span { font-size: 0.75rem; color: rgba(255,255,255,0.55); }
+    .hero-visual .badge-2 {
+      position: absolute; top: -18px; right: -18px;
+      background: var(--neon); color: var(--navy);
+      border-radius: 50px; padding: 0.4rem 1rem;
+      font-family: 'Syne', sans-serif; font-size: 0.8rem; font-weight: 800;
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeRight { from { opacity: 0; transform: translateX(28px); } to { opacity: 1; transform: translateX(0); } }
+
+    /* ============================================================
+       FEATURED SLIDER (below hero)
+    ============================================================ */
+    .hero-slider-section {
+      position: relative; overflow: hidden;
+      height: 520px;
+    }
+    .hs-track {
+      display: flex; width: 100%; height: 100%;
+      transition: transform 0.7s cubic-bezier(.4,0,.2,1);
+    }
+    .hs-slide {
+      min-width: 100%; height: 100%; position: relative; overflow: hidden;
+    }
+    .hs-slide img { width: 100%; height: 100%; object-fit: cover; }
+    .hs-slide::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to right, rgba(10,22,40,0.82) 35%, transparent 80%);
+    }
+    .hs-caption {
+      position: absolute; bottom: 80px; left: 8vw; z-index: 2;
+      max-width: 520px;
+    }
+    .hs-tag {
+      display: inline-block;
+      background: var(--accent); color: var(--white);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 0.3rem 0.85rem; border-radius: 50px;
+      margin-bottom: 1rem;
+    }
+    .hs-caption h2 {
+      font-size: clamp(1.8rem, 3.5vw, 3rem); font-weight: 800; line-height: 1.1;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+    }
+    .hs-caption p { margin-top: 0.75rem; font-size: 1rem; color: rgba(255,255,255,0.75); line-height: 1.6; }
+    .hs-btn {
+      margin-top: 1.5rem;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--white); color: var(--navy);
+      padding: 0.75rem 1.75rem; border-radius: 50px;
+      font-weight: 700; font-size: 0.88rem;
+      transition: var(--trans);
+    }
+    .hs-btn:hover { background: var(--neon); }
+
+    /* Controls at bottom-right — clear of the caption */
+    .hs-controls {
+      position: absolute; bottom: 28px; right: 5vw; z-index: 2;
+      display: flex; gap: 10px;
+    }
+    .hs-btn-ctrl {
+      width: 42px; height: 42px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.3);
+      background: rgba(10,22,40,0.6);
+      backdrop-filter: blur(8px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; color: var(--white); font-size: 1.1rem;
+      transition: var(--trans);
+    }
+    .hs-btn-ctrl:hover { border-color: var(--neon); color: var(--neon); }
+    .hs-dots {
+      position: absolute; bottom: 36px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; z-index: 2;
+    }
+    .hs-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: rgba(255,255,255,0.4); cursor: pointer; transition: var(--trans);
+      border: none;
+    }
+    .hs-dot.active { background: var(--neon); width: 24px; border-radius: 4px; }
+
+    /* ============================================================
+       SECTION COMMONS
+    ============================================================ */
+    .section-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 1rem;
+    }
+    .section-label::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 800; line-height: 1.1; letter-spacing: -0.02em;
+    }
+    .section-title em {
+      font-style: normal;
+      background: linear-gradient(135deg, var(--accent), var(--neon));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .section-sub { font-size: 1rem; color: rgba(255,255,255,0.55); line-height: 1.7; max-width: 560px; margin-top: 0.75rem; }
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 5vw; }
+
+    /* ============================================================
+       CURSOS
+    ============================================================ */
+    #cursos { padding: 100px 0; background: var(--navy); }
+    .cursos-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 2rem; margin-bottom: 3.5rem; flex-wrap: wrap;
+    }
+    .cursos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+    .curso-card {
+      position: relative; border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.07);
+      transition: var(--trans);
+      cursor: pointer;
+      aspect-ratio: 3/4;
+    }
+    .curso-card:hover { transform: translateY(-8px); border-color: rgba(14,165,233,0.35); }
+    .curso-card:hover .curso-overlay { opacity: 1; }
+    .curso-card:hover .curso-content { transform: translateY(0); opacity: 1; }
+    .curso-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .curso-card:hover img { transform: scale(1.07); }
+    .curso-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.5) 60%, transparent 100%);
+      opacity: 0.7; transition: var(--trans);
+    }
+    .curso-tag {
+      position: absolute; top: 16px; left: 16px;
+      background: var(--accent); color: var(--white);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; padding: 0.3rem 0.75rem; border-radius: 50px;
+    }
+    .curso-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 1.5rem; }
+    .curso-bottom h3 { font-size: 1.1rem; font-weight: 700; line-height: 1.25; }
+    .curso-content { transform: translateY(12px); opacity: 0; transition: var(--trans); }
+    .curso-content p { font-size: 0.82rem; color: rgba(255,255,255,0.7); margin-top: 0.5rem; line-height: 1.55; }
+    .curso-content a { display: inline-flex; align-items: center; gap: 6px; margin-top: 1rem; font-size: 0.82rem; font-weight: 600; color: var(--neon); }
+    .curso-content a:hover { gap: 10px; }
+
+    /* ============================================================
+       GALLERY SLIDER
+    ============================================================ */
+    #galeria { padding: 100px 0; background: linear-gradient(180deg, var(--navy) 0%, #0d1f3c 100%); }
+    .gallery-header { margin-bottom: 3rem; }
+    .gallery-track-wrapper { overflow: hidden; border-radius: var(--radius-lg); position: relative; }
+    .gallery-track { display: flex; gap: 1.25rem; transition: transform 0.6s cubic-bezier(.4,0,.2,1); }
+    .gallery-slide {
+      min-width: calc(33.333% - 0.84rem);
+      border-radius: var(--radius);
+      overflow: hidden; aspect-ratio: 4/3; flex-shrink: 0; position: relative;
+    }
+    .gallery-slide img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+    .gallery-slide:hover img { transform: scale(1.05); }
+    .gallery-slide::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.6) 0%, transparent 60%);
+      opacity: 0; transition: var(--trans);
+    }
+    .gallery-slide:hover::after { opacity: 1; }
+    .gallery-nav { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 2rem; }
+    .gal-btn {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: transparent; color: var(--white);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 1rem; transition: var(--trans);
+    }
+    .gal-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .gal-counter { font-family: 'Syne', sans-serif; font-size: 0.88rem; color: rgba(255,255,255,0.5); }
+    .gal-counter span { color: var(--white); font-weight: 700; }
+
+    /* ============================================================
+       ALIADOS
+    ============================================================ */
+    #aliados { padding: 80px 0; border-top: 1px solid rgba(255,255,255,0.06); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .aliados-label { text-align: center; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 2.5rem; }
+    .aliados-track { display: flex; align-items: center; justify-content: center; gap: 3rem; flex-wrap: wrap; }
+    .aliado-item { filter: brightness(0) invert(1) opacity(0.35); transition: var(--trans); height: 48px; width: auto; max-width: 130px; object-fit: contain; }
+    .aliado-item:hover { filter: brightness(0) invert(1) opacity(0.85); }
+
+    /* ============================================================
+       TESTIMONIOS
+    ============================================================ */
+    #testimonios { padding: 100px 0; background: linear-gradient(180deg, #0d1f3c 0%, var(--navy) 100%); }
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3.5rem; }
+    .testi-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius);
+      padding: 2rem;
+      transition: var(--trans); position: relative;
+    }
+    .testi-card:hover { border-color: rgba(14,165,233,0.25); background: rgba(14,165,233,0.06); transform: translateY(-4px); }
+    .testi-card::before { content: '"'; position: absolute; top: 1rem; right: 1.5rem; font-size: 5rem; line-height: 1; color: rgba(14,165,233,0.15); font-family: Georgia, serif; }
+    .testi-stars { color: #fbbf24; font-size: 0.9rem; margin-bottom: 1rem; }
+    .testi-text { font-size: 0.95rem; line-height: 1.7; color: rgba(255,255,255,0.75); font-style: italic; }
+    .testi-author { display: flex; align-items: center; gap: 12px; margin-top: 1.5rem; }
+    .testi-avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); }
+    .testi-name { font-weight: 700; font-size: 0.9rem; }
+    .testi-role { font-size: 0.75rem; color: rgba(255,255,255,0.45); }
+
+    /* ============================================================
+       FORMULARIO
+    ============================================================ */
+    #contacto { padding: 100px 0; background: var(--navy); }
+    .form-wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 5rem; align-items: center; margin-top: 4rem; }
+    .form-info h3 { font-size: 1.8rem; font-weight: 800; line-height: 1.25; margin-bottom: 1rem; }
+    .form-info p { font-size: 0.95rem; color: rgba(255,255,255,0.6); line-height: 1.7; }
+    .form-contact-list { list-style: none; margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+    .form-contact-list li { display: flex; align-items: center; gap: 12px; font-size: 0.9rem; color: rgba(255,255,255,0.7); }
+    .form-contact-list li .icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(14,165,233,0.15); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .form-box { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 2.5rem; }
+    .form-group { margin-bottom: 1.25rem; }
+    .form-group label { display: block; font-size: 0.8rem; font-weight: 600; letter-spacing: 0.04em; color: rgba(255,255,255,0.6); margin-bottom: 0.5rem; }
+    .form-group input, .form-group select {
+      width: 100%; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px; padding: 0.85rem 1.1rem; color: var(--white);
+      font-family: 'DM Sans', sans-serif; font-size: 0.92rem; transition: var(--trans); outline: none;
+      appearance: none; -webkit-appearance: none;
+    }
+    .form-group input::placeholder { color: rgba(255,255,255,0.3); }
+    .form-group input:focus, .form-group select:focus { border-color: var(--accent); background: rgba(14,165,233,0.08); box-shadow: 0 0 0 3px rgba(14,165,233,0.15); }
+    .form-group .select-wrap { position: relative; }
+    .form-group .select-wrap::after { content: '▾'; position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; color: rgba(255,255,255,0.4); font-size: 0.9rem; }
+    .form-group select option { background: #0d1f3c; color: var(--white); }
+    .form-submit {
+      width: 100%; padding: 1rem;
+      background: linear-gradient(135deg, var(--accent), #0284c7);
+      border: none; border-radius: 12px;
+      color: var(--white); font-family: 'Syne', sans-serif;
+      font-size: 1rem; font-weight: 700; cursor: pointer;
+      transition: var(--trans); letter-spacing: 0.03em;
+      margin-top: 0.5rem;
+    }
+    .form-submit:hover { background: linear-gradient(135deg, var(--neon), var(--accent)); color: var(--navy); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(14,165,233,0.4); }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer { background: #060f1e; border-top: 1px solid rgba(255,255,255,0.06); padding: 60px 0 30px; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 3rem; }
+    .footer-brand img { height: 48px; width: 48px; border-radius: 50%; object-fit: cover; margin-bottom: 1rem; }
+    .footer-brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 1rem; }
+    .footer-brand-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; }
+    .footer-brand p { font-size: 0.85rem; color: rgba(255,255,255,0.45); line-height: 1.7; }
+    .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-bottom: 1.25rem; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+    .footer-col ul a { font-size: 0.88rem; color: rgba(255,255,255,0.55); transition: color 0.2s; }
+    .footer-col ul a:hover { color: var(--neon); }
+    .footer-social { display: flex; gap: 10px; margin-top: 1.5rem; }
+    .social-btn { width: 38px; height: 38px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; color: rgba(255,255,255,0.5); transition: var(--trans); }
+    .social-btn:hover { border-color: var(--accent); color: var(--accent); background: rgba(14,165,233,0.1); }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+    .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.3); }
+
+    /* ============================================================
+       WHATSAPP FAB
+    ============================================================ */
+    .wa-fab {
+      position: fixed; bottom: 28px; right: 28px; z-index: 90;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: #25d366;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem; box-shadow: 0 4px 20px rgba(37,211,102,0.5);
+      transition: var(--trans); text-decoration: none;
+    }
+    .wa-fab:hover { transform: scale(1.1); box-shadow: 0 8px 30px rgba(37,211,102,0.7); }
+
+    /* ============================================================
+       SCROLL ANIMATIONS
+    ============================================================ */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.7s ease, transform 0.7s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ============================================================
+       RESPONSIVE
+    ============================================================ */
+    @media (max-width: 1024px) {
+      .cursos-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .gallery-slide { min-width: calc(50% - 0.63rem); }
+      .ms-visual-pill { display: none; }
+    }
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-visual { display: none; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .cursos-grid { grid-template-columns: 1fr 1fr; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .form-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .gallery-slide { min-width: calc(100% - 0px); }
+      .hero-stats { gap: 1.5rem; }
+      .ms-caption h1 { font-size: 2.2rem; }
+      #main-slider { height: 85vh; }
+    }
+    @media (max-width: 480px) {
+      .cursos-grid { grid-template-columns: 1fr; }
+      .ms-caption { left: 5vw; max-width: 90%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img class="nav-logo-img"
+        src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/logo.png"
+        alt="CITZAPOPAN Logo" />
+      <div class="nav-logo-text">
+        <span class="nav-logo-name">CITZAPOPAN</span>
+        <span class="nav-logo-sub">Centro de innovación tecnológica de Zapopan</span>
+      </div>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#aliados">Aliados</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+      <li><a href="https://todolandia.github.io/citzapopan2/campus.html" class="nav-cta">Campus Virtual →</a></li>
+    </ul>
+    <div class="hamburger" onclick="toggleMobileNav()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#inicio" onclick="toggleMobileNav()">Inicio</a>
+    <a href="#cursos" onclick="toggleMobileNav()">Cursos</a>
+    <a href="#galeria" onclick="toggleMobileNav()">Galería</a>
+    <a href="#aliados" onclick="toggleMobileNav()">Aliados</a>
+    <a href="#contacto" onclick="toggleMobileNav()">Contacto</a>
+    <a href="https://todolandia.github.io/citzapopan2/campus.html" style="color:var(--neon)">Campus Virtual</a>
+  </div>
+
+  <!-- ============================================================
+       MAIN HERO SLIDER — niños en videollamadas
+  ============================================================ -->
+  <div id="main-slider">
+    <div class="ms-track" id="msTrack">
+
+      <!-- Slide 1 -->
+      <div class="ms-slide active">
+        <div class="ms-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1588702547919-26089e690ecc?w=1600&q=85');"></div>
+        <div class="ms-caption">
+          <div class="ms-eyebrow">🎓 Aprende desde donde estés</div>
+          <h1>Clases en vivo<br>para <em>niños creativos</em></h1>
+          <p>Videollamadas interactivas con instructores certificados. Tu hijo aprende programación desde casa con la mejor tecnología.</p>
+          <div class="ms-actions">
+            <a href="#contacto" class="ms-btn-primary">Inscríbete ahora ↗</a>
+            <a href="#cursos" class="ms-btn-outline">Ver cursos online</a>
+          </div>
+        </div>
+        <div class="ms-visual-pill">
+          <div class="ms-stat-pill">
+            <div class="pill-icon">🎥</div>
+            <div>
+              <div class="pill-val">100%</div>
+              <div class="pill-lbl">Clases en vivo</div>
+            </div>
+          </div>
+          <div class="ms-stat-pill">
+            <div class="pill-icon">👦</div>
+            <div>
+              <div class="pill-val">+500</div>
+              <div class="pill-lbl">Niños graduados</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="ms-slide">
+        <div class="ms-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1600&q=85');"></div>
+        <div class="ms-caption">
+          <div class="ms-eyebrow">💻 Educación Tecnológica</div>
+          <h1>Programación<br>para <em>mentes jóvenes</em></h1>
+          <p>Desde los 6 años hasta adultos. Aprende Roblox Studio, Python, Java y más con nuestros expertos en CITZAPOPAN.</p>
+          <div class="ms-actions">
+            <a href="https://wa.me/523317243665" class="ms-btn-primary">Hablar con asesor →</a>
+            <a href="#cursos" class="ms-btn-outline">Ver programas</a>
+          </div>
+        </div>
+        <div class="ms-visual-pill">
+          <div class="ms-stat-pill">
+            <div class="pill-icon">📚</div>
+            <div>
+              <div class="pill-val">4</div>
+              <div class="pill-lbl">Programas activos</div>
+            </div>
+          </div>
+          <div class="ms-stat-pill">
+            <div class="pill-icon">🏆</div>
+            <div>
+              <div class="pill-val">6+</div>
+              <div class="pill-lbl">Años de experiencia</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3 -->
+      <div class="ms-slide">
+        <div class="ms-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?w=1600&q=85');"></div>
+        <div class="ms-caption">
+          <div class="ms-eyebrow">🏫 Servicio a Escuelas</div>
+          <h1>Tecnología<br>en <em>tu institución</em></h1>
+          <p>Talleres after school, materiales didácticos y plataforma online para llevar la innovación tecnológica a tu escuela.</p>
+          <div class="ms-actions">
+            <a href="https://wa.me/523317243665" class="ms-btn-primary">Contactar escuela ↗</a>
+            <a href="#aliados" class="ms-btn-outline">Ver aliados</a>
+          </div>
+        </div>
+        <div class="ms-visual-pill">
+          <div class="ms-stat-pill">
+            <div class="pill-icon">🤝</div>
+            <div>
+              <div class="pill-val">6+</div>
+              <div class="pill-lbl">Escuelas aliadas</div>
+            </div>
+          </div>
+          <div class="ms-stat-pill">
+            <div class="pill-icon">🌟</div>
+            <div>
+              <div class="pill-val">Zapopan</div>
+              <div class="pill-lbl">Jalisco · México</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 4 -->
+      <div class="ms-slide">
+        <div class="ms-slide-bg" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?w=1600&q=85');"></div>
+        <div class="ms-caption">
+          <div class="ms-eyebrow">🤖 Robótica & Innovación</div>
+          <h1>El futuro<br><em>digital empieza</em> aquí</h1>
+          <p>Robótica, inteligencia artificial y desarrollo web para jóvenes y adultos que quieren liderar la transformación digital.</p>
+          <div class="ms-actions">
+            <a href="#contacto" class="ms-btn-primary">Solicitar información ↗</a>
+            <a href="https://todolandia.github.io/citzapopan2/campus.html" class="ms-btn-outline">Campus Virtual</a>
+          </div>
+        </div>
+        <div class="ms-visual-pill">
+          <div class="ms-stat-pill">
+            <div class="pill-icon">🤖</div>
+            <div>
+              <div class="pill-val">IA</div>
+              <div class="pill-lbl">Cursos de vanguardia</div>
+            </div>
+          </div>
+          <div class="ms-stat-pill">
+            <div class="pill-icon">🚀</div>
+            <div>
+              <div class="pill-val">Online</div>
+              <div class="pill-lbl">Desde cualquier lugar</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /ms-track -->
+
+    <!-- Dots -->
+    <div class="ms-dots" id="msDots">
+      <button class="ms-dot active" onclick="goToMsSlide(0)"></button>
+      <button class="ms-dot" onclick="goToMsSlide(1)"></button>
+      <button class="ms-dot" onclick="goToMsSlide(2)"></button>
+      <button class="ms-dot" onclick="goToMsSlide(3)"></button>
+    </div>
+
+    <!-- Arrows — bottom right -->
+    <div class="ms-arrows">
+      <button class="ms-arrow" onclick="prevMsSlide()">←</button>
+      <button class="ms-arrow" onclick="nextMsSlide()">→</button>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="ms-progress" id="msProgress"></div>
+
+    <!-- Scroll hint -->
+    <div class="ms-scroll-hint">
+      <div class="scroll-line"></div>
+      <span>SCROLL</span>
+    </div>
+  </div><!-- /#main-slider -->
+
+  <!-- ============================================================
+       HERO
+  ============================================================ -->
+  <section id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-badge">Zapopan · Jalisco · México</div>
+        <h1 class="hero-title">
+          Formamos los<br><em>creadores del</em><br>futuro digital
+        </h1>
+        <p class="hero-sub">
+          Programación, robótica y tecnología para niños, jóvenes y adultos. Aprendizaje práctico con instructores certificados.
+        </p>
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">Solicitar información ↗</a>
+          <a href="#cursos" class="btn-outline">Ver cursos</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-number">+500</div>
+            <div class="stat-label">Alumnos graduados</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">6+</div>
+            <div class="stat-label">Años de experiencia</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">4</div>
+            <div class="stat-label">Programas educativos</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <!-- Real image from citzapopan GitHub repo -->
+        <img class="main-img"
+          src="https://raw.githubusercontent.com/todolandia/citzapopan2/main/imagen1index.jpg"
+          alt="Programación CITZAPOPAN"
+          onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=800&q=80'" />
+        <div class="hero-float-card">
+          <div class="float-icon">💻</div>
+          <div class="float-text">
+            <strong>Clases en vivo</strong>
+            <span>Modalidad online y presencial</span>
+          </div>
+        </div>
+        <div class="badge-2">🏆 Desde 2018</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FEATURED SLIDER — DESTACADOS
+  ============================================================ -->
+  <div class="hero-slider-section">
+    <div class="hs-track" id="hsTrack">
+      <div class="hs-slide">
+        <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/main/imagen2index.jpg"
+          alt="Roblox Studio"
+          onerror="this.src='https://images.unsplash.com/photo-1629904853716-f0bc54eea481?w=1400&q=80'" />
+        <div class="hs-caption">
+          <div class="hs-tag">🎮 Curso Destacado</div>
+          <h2>Roblox Studio Online</h2>
+          <p>De jugador a creador en 2 semanas. Diseña y programa tus propios mundos.</p>
+          <a href="https://wa.me/523317243665" class="hs-btn">Más información →</a>
+        </div>
+      </div>
+      <div class="hs-slide">
+        <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/main/imagen1index.jpg"
+          alt="Cursos de Programación"
+          onerror="this.src='https://images.unsplash.com/photo-1603354350317-6f7aaa5911c5?w=1400&q=80'" />
+        <div class="hs-caption">
+          <div class="hs-tag">🚀 Popular</div>
+          <h2>Cursos de Programación</h2>
+          <p>C++, Java, Python y muchos más. Aprende desde cero o sube de nivel.</p>
+          <a href="https://wa.me/523317243665" class="hs-btn">Más información →</a>
+        </div>
+      </div>
+      <div class="hs-slide">
+        <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/main/imagen3index.png"
+          alt="Escuelas"
+          onerror="this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?w=1400&q=80'" />
+        <div class="hs-caption">
+          <div class="hs-tag">🏫 Para Escuelas</div>
+          <h2>Talleres After School</h2>
+          <p>Capacitación docente, materiales y plataforma online para tu institución.</p>
+          <a href="https://wa.me/523317243665" class="hs-btn">Más información →</a>
+        </div>
+      </div>
+    </div>
+    <!-- Dots centered -->
+    <div class="hs-dots" id="hsDots">
+      <button class="hs-dot active" onclick="goToHsSlide(0)"></button>
+      <button class="hs-dot" onclick="goToHsSlide(1)"></button>
+      <button class="hs-dot" onclick="goToHsSlide(2)"></button>
+    </div>
+    <!-- Controls at bottom right — away from caption button area -->
+    <div class="hs-controls">
+      <button class="hs-btn-ctrl" onclick="prevHsSlide()">←</button>
+      <button class="hs-btn-ctrl" onclick="nextHsSlide()">→</button>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       CURSOS
+  ============================================================ -->
+  <section id="cursos">
+    <div class="container">
+      <div class="cursos-header reveal">
+        <div>
+          <div class="section-label">Oferta Educativa</div>
+          <h2 class="section-title">Nuestros <em>Cursos</em></h2>
+          <p class="section-sub">Programas diseñados para cada etapa de aprendizaje, desde niños hasta profesionales.</p>
+        </div>
+        <a href="https://wa.me/523317243665" class="btn-outline">Ver todos →</a>
+      </div>
+
+      <div class="cursos-grid">
+        <!-- Real images from citzapopan repo -->
+        <div class="curso-card reveal">
+          <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/online.png"
+            alt="Cursos Online"
+            onerror="this.src='https://images.unsplash.com/photo-1588702547919-26089e690ecc?w=600&q=80'" />
+          <div class="curso-overlay"></div>
+          <div class="curso-tag">Online</div>
+          <div class="curso-bottom">
+            <h3>Cursos Online</h3>
+            <div class="curso-content">
+              <p>Programas intensivos de tecnología 100% en línea para aprender desde casa.</p>
+              <a href="https://wa.me/523317243665?text=Quiero%20más%20información%20sobre%20los%20cursos%20online">Solicitar info →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="curso-card reveal">
+          <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/masinfoNi%C3%B1os.jpg"
+            alt="Programación para Niños"
+            onerror="this.src='https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80'" />
+          <div class="curso-overlay"></div>
+          <div class="curso-tag">⭐ Popular</div>
+          <div class="curso-bottom">
+            <h3>Programación para Niños</h3>
+            <div class="curso-content">
+              <p>Desarrolla el pensamiento lógico con robótica y programación divertida.</p>
+              <a href="https://wa.me/523317243665?text=Quiero%20más%20información%20sobre%20cursos%20para%20niños">Solicitar info →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="curso-card reveal">
+          <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/curso-robotica.jpg"
+            alt="Jóvenes y Adultos"
+            onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80'" />
+          <div class="curso-overlay"></div>
+          <div class="curso-tag">Jóvenes/Adultos</div>
+          <div class="curso-bottom">
+            <h3>Jóvenes / Adultos</h3>
+            <div class="curso-content">
+              <p>Capacítate en C++, Java, Python, diseño web y más, desde cualquier lugar.</p>
+              <a href="https://wa.me/523317243665?text=Quiero%20más%20información%20sobre%20cursos%20para%20jóvenes">Solicitar info →</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="curso-card reveal">
+          <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/paraadutlos.jpg"
+            alt="Para Escuelas"
+            onerror="this.src='https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=600&q=80'" />
+          <div class="curso-overlay"></div>
+          <div class="curso-tag">🏫 Escuelas</div>
+          <div class="curso-bottom">
+            <h3>Para Escuelas</h3>
+            <div class="curso-content">
+              <p>Materiales listos para clase, capacitación docente y plataforma online.</p>
+              <a href="https://wa.me/523317243665?text=Quiero%20más%20información%20sobre%20servicio%20a%20escuelas">Solicitar info →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       GALLERY SLIDER
+  ============================================================ -->
+  <section id="galeria">
+    <div class="container">
+      <div class="gallery-header reveal">
+        <div class="section-label">Nuestra Comunidad</div>
+        <h2 class="section-title">Galería de <em>momentos</em></h2>
+        <p class="section-sub">Conoce cómo vivimos el aprendizaje tecnológico en CITZapopan.</p>
+      </div>
+
+      <div class="gallery-track-wrapper">
+        <div class="gallery-track" id="galleryTrack">
+          <!-- Mix of real CITZ images + Unsplash -->
+          <div class="gallery-slide">
+            <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/main/imagen2index.jpg"
+              alt="Galería CITZ 1"
+              onerror="this.src='https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80'" />
+          </div>
+          <div class="gallery-slide">
+            <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/masinfoNi%C3%B1os.jpg"
+              alt="Galería CITZ 2"
+              onerror="this.src='https://images.unsplash.com/photo-1531482615713-2afd69097998?w=700&q=80'" />
+          </div>
+          <div class="gallery-slide">
+            <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/curso-robotica.jpg"
+              alt="Galería CITZ 3"
+              onerror="this.src='https://images.unsplash.com/photo-1610563166150-b34df4f3bcd6?w=700&q=80'" />
+          </div>
+          <div class="gallery-slide">
+            <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/main/imagen3index.png"
+              alt="Galería CITZ 4"
+              onerror="this.src='https://images.unsplash.com/photo-1509062522246-3755977927d7?w=700&q=80'" />
+          </div>
+          <div class="gallery-slide">
+            <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/paraadutlos.jpg"
+              alt="Galería CITZ 5"
+              onerror="this.src='https://images.unsplash.com/photo-1517694712202-14dd9538aa97?w=700&q=80'" />
+          </div>
+          <div class="gallery-slide">
+            <img src="https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?w=700&q=80" alt="Galería 6" />
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-nav reveal">
+        <button class="gal-btn" onclick="galPrev()">←</button>
+        <div class="gal-counter"><span id="galCurrent">1</span> / <span id="galTotal">4</span></div>
+        <button class="gal-btn" onclick="galNext()">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ALIADOS
+  ============================================================ -->
+  <section id="aliados">
+    <div class="container">
+      <p class="aliados-label">Instituciones que confían en nosotros</p>
+      <div class="aliados-track">
+        <img class="aliado-item" src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/dif.png" alt="DIF Zapopan" />
+        <img class="aliado-item" src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/lin.png" alt="Laboratorio Innovación" />
+        <img class="aliado-item" src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/taleny.png" alt="Colegio Taleny" />
+        <img class="aliado-item" src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/jefferson.png" alt="Colegio Jefferson" />
+        <img class="aliado-item" src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/pedroloza.jpg" alt="Colegio Pedro Loza" />
+        <img class="aliado-item" src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/kipling.png" alt="Colegio Kipling" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIOS
+  ============================================================ -->
+  <section id="testimonios">
+    <div class="container">
+      <div class="reveal" style="text-align:center;">
+        <div class="section-label" style="justify-content:center;">Lo que dicen nuestros alumnos</div>
+        <h2 class="section-title">Historias de <em>éxito</em></h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Este curso me ayudó mucho a aprender robótica y programación. Los instructores son excelentes y el ambiente de aprendizaje es increíble.</p>
+          <div class="testi-author">
+            <img class="testi-avatar"
+              src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/icono-perfil.png"
+              alt="Juan Pérez"
+              onerror="this.src='https://images.unsplash.com/photo-1607746882042-944635dfe10e?w=100&q=80'" />
+            <div>
+              <div class="testi-name">Juan Pérez</div>
+              <div class="testi-role">Alumno · Programación para Jóvenes</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">La experiencia fue increíble, aprendí y me divertí al mismo tiempo. Muy recomendado para cualquier persona que quiera entrar al mundo tech.</p>
+          <div class="testi-author">
+            <img class="testi-avatar"
+              src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/icono-perfil.png"
+              alt="María López"
+              onerror="this.src='https://images.unsplash.com/photo-1580489944761-15a19d654956?w=100&q=80'" />
+            <div>
+              <div class="testi-name">María López</div>
+              <div class="testi-role">Alumna · Cursos Online</div>
+            </div>
+          </div>
+        </div>
+        <div class="testi-card reveal">
+          <div class="testi-stars">★★★★★</div>
+          <p class="testi-text">Los instructores son muy amables y enseñan muy bien. El material didáctico es de primera. Mi hijo aprendió Python en pocas semanas.</p>
+          <div class="testi-author">
+            <img class="testi-avatar"
+              src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/icono-perfil.png"
+              alt="Pedro García"
+              onerror="this.src='https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=100&q=80'" />
+            <div>
+              <div class="testi-name">Pedro García</div>
+              <div class="testi-role">Padre de familia · Programación Niños</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FORMULARIO CONTACTO
+  ============================================================ -->
+  <section id="contacto">
+    <div class="container">
+      <div class="reveal" style="text-align:center; margin-bottom:1rem;">
+        <div class="section-label" style="justify-content:center;">Contáctanos</div>
+        <h2 class="section-title">¿Listo para <em>empezar</em>?</h2>
+        <p class="section-sub" style="margin:0.75rem auto 0; text-align:center;">
+          Déjanos tus datos y un asesor te contactará a la brevedad.
+        </p>
+      </div>
+      <div class="form-wrap">
+        <div class="form-info reveal">
+          <h3>Hablemos sobre tu educación tecnológica</h3>
+          <p>En CITZapopan tenemos el programa perfecto para ti, tu familia o tu institución. Nuestro equipo está listo para asesorarte sin costo.</p>
+          <ul class="form-contact-list">
+            <li>
+              <div class="icon">📞</div>
+              <span>33 1724 3665</span>
+            </li>
+            <li>
+              <div class="icon">✉️</div>
+              <span>info@citzapopan.edu.mx</span>
+            </li>
+            <li>
+              <div class="icon">📍</div>
+              <span>Av. Vallarta 6500, Zapopan, Jalisco</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="form-box reveal">
+          <form id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label>Nombre completo</label>
+              <input type="text" placeholder="Ej. Laura Martínez" required />
+            </div>
+            <div class="form-group">
+              <label>Correo electrónico</label>
+              <input type="email" placeholder="tu@correo.com" required />
+            </div>
+            <div class="form-group">
+              <label>Celular</label>
+              <input type="tel" placeholder="+52 33 0000 0000" required />
+            </div>
+            <div class="form-group">
+              <label>Servicio de interés</label>
+              <div class="select-wrap">
+                <select required>
+                  <option value="" disabled selected>Selecciona un servicio...</option>
+                  <option value="online">Cursos Online</option>
+                  <option value="ninos">Programación para Niños</option>
+                  <option value="jovenes">Jóvenes / Adultos</option>
+                  <option value="escuelas">Para Escuelas</option>
+                </select>
+              </div>
+            </div>
+            <button type="submit" class="form-submit" id="formBtn">Enviar solicitud →</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand-row">
+            <img src="https://raw.githubusercontent.com/todolandia/citzapopan2/refs/heads/main/logo.png"
+              alt="CITZAPOPAN"
+              style="height:48px;width:48px;border-radius:50%;object-fit:cover;" />
+            <span class="footer-brand-name">CITZAPOPAN</span>
+          </div>
+          <p>Centro de Innovación Tecnológica de Zapopan. Formando creadores del futuro desde 2018.</p>
+          <div class="footer-social">
+            <a class="social-btn" href="#" aria-label="Facebook">f</a>
+            <a class="social-btn" href="#" aria-label="Instagram">ig</a>
+            <a class="social-btn" href="#" aria-label="YouTube">▶</a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Cursos</h4>
+          <ul>
+            <li><a href="#">Cursos Online</a></li>
+            <li><a href="#">Programación Niños</a></li>
+            <li><a href="#">Jóvenes / Adultos</a></li>
+            <li><a href="#">Para Escuelas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Institución</h4>
+          <ul>
+            <li><a href="#">Sobre nosotros</a></li>
+            <li><a href="#">Aliados</a></li>
+            <li><a href="#">Galería</a></li>
+            <li><a href="https://todolandia.github.io/citzapopan2/campus.html">Campus Virtual</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="tel:+523317243665">33 1724 3665</a></li>
+            <li><a href="mailto:info@citzapopan.edu.mx">info@citzapopan.edu.mx</a></li>
+            <li><a href="#">Av. Vallarta 6500, Zapopan</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 CITZapopan. Todos los derechos reservados.</p>
+        <p style="color:rgba(255,255,255,0.25); font-size:0.75rem;">Diseñado con ❤️ en Zapopan, Jalisco</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WhatsApp FAB -->
+  <a class="wa-fab" href="https://wa.me/523317243665" target="_blank" aria-label="WhatsApp">💬</a>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* ---- Navbar scroll ---- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    /* ---- Mobile nav ---- */
+    function toggleMobileNav() {
+      document.getElementById('mobileNav').classList.toggle('open');
+    }
+
+    /* ============================================================
+       MAIN HERO SLIDER
+    ============================================================ */
+    let msIndex = 0;
+    const msTrack = document.getElementById('msTrack');
+    const msSlides = msTrack.querySelectorAll('.ms-slide');
+    const msDotEls = document.querySelectorAll('.ms-dot');
+    const msTotal = msSlides.length;
+    const msProgress = document.getElementById('msProgress');
+    let msTimer = null;
+
+    function goToMsSlide(i) {
+      msSlides[msIndex].classList.remove('active');
+      msDotEls[msIndex].classList.remove('active');
+
+      msIndex = ((i % msTotal) + msTotal) % msTotal;
+      msTrack.style.transform = `translateX(-${msIndex * 100}%)`;
+
+      msSlides[msIndex].classList.add('active');
+      msDotEls[msIndex].classList.add('active');
+
+      // Reset progress bar
+      msProgress.style.transition = 'none';
+      msProgress.style.width = '0%';
+      msProgress.classList.remove('running');
+      void msProgress.offsetWidth; // force reflow
+      msProgress.style.transition = 'width 5s linear';
+      msProgress.classList.add('running');
+    }
+
+    function nextMsSlide() { goToMsSlide(msIndex + 1); }
+    function prevMsSlide() { goToMsSlide(msIndex - 1); }
+
+    function startMsAuto() {
+      clearInterval(msTimer);
+      msTimer = setInterval(nextMsSlide, 5000);
+    }
+
+    // Init
+    goToMsSlide(0);
+    startMsAuto();
+
+    // Restart auto on manual nav
+    document.querySelectorAll('.ms-dot, .ms-arrow').forEach(el => {
+      el.addEventListener('click', () => { startMsAuto(); });
+    });
+
+    /* ---- Featured Slider ---- */
+    let hsIndex = 0;
+    const hsTrack = document.getElementById('hsTrack');
+    const hsDots = document.querySelectorAll('.hs-dot');
+    const hsTotal = hsDots.length;
+
+    function goToHsSlide(i) {
+      hsIndex = ((i % hsTotal) + hsTotal) % hsTotal;
+      hsTrack.style.transform = `translateX(-${hsIndex * 100}%)`;
+      hsDots.forEach((d, idx) => d.classList.toggle('active', idx === hsIndex));
+    }
+    function nextHsSlide() { goToHsSlide(hsIndex + 1); }
+    function prevHsSlide() { goToHsSlide(hsIndex - 1); }
+    setInterval(nextHsSlide, 5000);
+
+    /* ---- Gallery slider ---- */
+    let galIndex = 0;
+    const galTrack = document.getElementById('galleryTrack');
+    const galSlides = galTrack.querySelectorAll('.gallery-slide');
+    const galTotalEl = document.getElementById('galTotal');
+    const galCurrentEl = document.getElementById('galCurrent');
+
+    function getSlidesVisible() {
+      return window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+    }
+
+    function updateGallery() {
+      const vis = getSlidesVisible();
+      const maxIndex = galSlides.length - vis;
+      galIndex = Math.min(galIndex, maxIndex);
+      const slideW = galSlides[0].getBoundingClientRect().width;
+      const gap = 20;
+      galTrack.style.transform = `translateX(-${galIndex * (slideW + gap)}px)`;
+      galCurrentEl.textContent = galIndex + 1;
+      galTotalEl.textContent = maxIndex + 1;
+    }
+
+    function galNext() {
+      const vis = getSlidesVisible();
+      const maxIndex = galSlides.length - vis;
+      galIndex = galIndex < maxIndex ? galIndex + 1 : 0;
+      updateGallery();
+    }
+    function galPrev() {
+      const vis = getSlidesVisible();
+      const maxIndex = galSlides.length - vis;
+      galIndex = galIndex > 0 ? galIndex - 1 : maxIndex;
+      updateGallery();
+    }
+
+    window.addEventListener('resize', updateGallery);
+    updateGallery();
+
+    /* ---- Scroll reveal ---- */
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(r => observer.observe(r));
+
+    /* ---- Form submit ---- */
+    function handleSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('formBtn');
+      btn.textContent = '✓ ¡Solicitud enviada!';
+      btn.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
+      btn.disabled = true;
+      setTimeout(() => {
+        btn.textContent = 'Enviar solicitud →';
+        btn.style.background = '';
+        btn.disabled = false;
+        e.target.reset();
+      }, 3500);
+    }
+  </script>
+</body>
+</html>
